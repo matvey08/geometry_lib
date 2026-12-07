@@ -1,7 +1,17 @@
 import ctypes
 import unittest
+import sys
+from pathlib import Path
 
-geometry = ctypes.CDLL("./tests/libgeometry_test.dylib")
+if sys.platform == "darwin":
+    lib_name = "libgeometry_test.dylib"
+elif sys.platform == "win32":
+    lib_name = "libgeometry_test.dll"
+else:
+    lib_name = "libgeometry_test.so"
+
+path = Path(__file__).resolve().parent / lib_name
+geometry = ctypes.CDLL(str(path))
 
 geometry.square_area.argtypes = [ctypes.c_double]
 geometry.square_area.restype = ctypes.c_double
